@@ -1,55 +1,10 @@
-const token = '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'; // 발급받은 토큰
-
-fetch('https://api.github.com/user/repos', {
-    method: 'GET',
-    headers: {
-        'Authorization': `token ${token}`,
-        'Accept': 'application/vnd.github.v3+json'
-    }
-})
-.then(response => response.json())
-.then(data => {
-    console.log(data); // 리포지토리 정보 출력
-})
-.catch(error => {
-    console.error('Error:', error);
-});
-
-
-fetch('https://api.github.com/rate_limit', {
-    method: 'GET',
-    headers: {
-        'Authorization': `token ${token}`,
-        'Accept': 'application/vnd.github.v3+json'
-    }
-})
-.then(response => response.json())
-.then(data => {
-    console.log(data); // Rate limit 정보 출력
-})
-.catch(error => {
-    console.error('Error:', error);
-});
-
 const imageCache = {}; // 이미지 캐시 객체
 const imagePaths = new Set(); // 중복 방지를 위한 Set
 
 let startingYear = 2024; // 로드 시작 연도를 추적
 
-// 연도 범위 및 이미지 경로 생성
-for (let year = 1939; year <= 2024; year++) {
-    const categories = ['PR', 'SC', 'ST', 'MA', 'FA', 'ET'];
-    const extensions = ['png']; // 확장자 배열
-    
-    categories.forEach(category => {
-        for (let i = 1; i <= 7; i++) {
-            extensions.forEach(extension => {
-                const imgPath = `img/${year}/${category}${i}.${extension}`; // 이미지 경로 생성
-                imagePaths.add(imgPath); // Set에 추가하여 중복 방지
-            });
-        }
-    });
-}
+// 실제로 존재하는 이미지 목록(imageList.js)만 미리 로드
+imageList.forEach(path => imagePaths.add(path));
 
 console.log(`Total images to preload: ${imagePaths.size}`); // 총 이미지 수 출력
 
